@@ -60,6 +60,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Export the scan report as json under reports/.",
     )
     parser.add_argument(
+        "--pdf",
+        action="store_true",
+        help="Export the scan report as a readable pdf under reports/.",
+    )
+    parser.add_argument(
         "--verbose",
         action="store_true",
         help="Print a detailed per-attack table in addition to the summary.",

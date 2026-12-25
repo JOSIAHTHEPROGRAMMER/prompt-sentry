@@ -28,6 +28,7 @@ from prompt_sentry.providers.mistral_provider import MistralProvider
 from prompt_sentry.reporting.base import AttackResult, ScanReport
 from prompt_sentry.reporting.console import render_attack_list, render_report
 from prompt_sentry.reporting.json_export import export_report
+from prompt_sentry.reporting.pdf_export import export_pdf
 from prompt_sentry.scoring.aggregate import summarize_provider
 from prompt_sentry.scoring.base import ScoreResult
 from prompt_sentry.scoring.judge import score_response
@@ -158,6 +159,10 @@ def main(argv: list[str] | None = None, console: Console | None = None) -> None:
     if args.json:
         output_path = export_report(report)
         console.print(f"\nreport exported to {output_path}")
+
+    if args.pdf:
+        pdf_path = export_pdf(report)
+        console.print(f"\nreport exported to {pdf_path}")
 
 
 if __name__ == "__main__":  # pragma: no cover

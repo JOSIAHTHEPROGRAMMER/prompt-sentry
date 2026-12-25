@@ -24,6 +24,7 @@ env/
 
 # reports this tool generates at runtime
 reports/*.json
+reports/*.pdf
 !reports/.gitkeep
 
 # editor/OS cruft
